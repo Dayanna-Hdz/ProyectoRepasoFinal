@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ProyectoRepasoFinal.CarnesPage"
+             Title="Carnes">
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+
+        <VerticalStackLayout>
+            <Grid ColumnDefinitions="*, *">
+                <Border Grid.Column="0" Stroke="Black" StrokeThickness="2" Padding="10">
+                    <Label Text="Nombre" HorizontalOptions="Center" FontAttributes="Bold" />
+                </Border>
+                <Border Grid.Column="1" Stroke="Black" StrokeThickness="2" Padding="10">
+                    <Label Text="Peso" HorizontalOptions="Center" FontAttributes="Bold" />
+                </Border>
+            </Grid>
+
+            <Border Stroke="Black" StrokeThickness="2" HeightRequest="250">
+                <CollectionView x:Name="listaProductos">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, *" Padding="10">
+                                <Label Grid.Column="0" Text="{Binding Nombre}" HorizontalOptions="Center" />
+                                <Label Grid.Column="1" Text="{Binding Cantidad}" HorizontalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Border>
+        </VerticalStackLayout>
+
+        <Button Text="Borrar Tabla"
+                Clicked="BtnBorrarTabla_Clicked"
+                BorderColor="Red"
+                BorderWidth="2"
+                BackgroundColor="White"
+                TextColor="Red"
+                CornerRadius="25"
+                WidthRequest="180"
+                HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

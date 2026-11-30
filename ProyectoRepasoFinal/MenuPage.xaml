@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<FlyoutPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+            xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:local="clr-namespace:ProyectoRepasoFinal"
+            x:Class="ProyectoRepasoFinal.MenuPage">
+
+    <FlyoutPage.Flyout>
+        <ContentPage Title="Menú" BackgroundColor="White">
+            <Grid RowDefinitions="Auto, *, Auto" Padding="20">
+
+                <!-- Botones de navegación arriba -->
+                <VerticalStackLayout Grid.Row="0" Spacing="15" Margin="0,20,0,0">
+
+                    <Button Text="Agregar a Inv."
+                            Clicked="IrAgregar_Clicked"
+                            BorderColor="Red" BorderWidth="2"
+                            BackgroundColor="White" TextColor="Red" CornerRadius="0" />
+
+                    <Button Text="Frutas y Verd."
+                            Clicked="IrFrutas_Clicked"
+                            BorderColor="Red" BorderWidth="2"
+                            BackgroundColor="White" TextColor="Red" CornerRadius="0" />
+
+                    <Button Text="Lacteos"
+                            Clicked="IrLacteos_Clicked"
+                            BorderColor="Red" BorderWidth="2"
+                            BackgroundColor="White" TextColor="Red" CornerRadius="0" />
+
+                    <Button Text="Carnes"
+                            Clicked="IrCarnes_Clicked"
+                            BorderColor="Red" BorderWidth="2"
+                            BackgroundColor="White" TextColor="Red" CornerRadius="0" />
+
+                </VerticalStackLayout>
+
+                <!-- Botón Borrar Inv. abajo como en el Mockup -->
+                <Button Grid.Row="2"
+                        Text="Borrar Inv."
+                        Clicked="BtnBorrarInv_Clicked"
+                        BorderColor="Red" BorderWidth="2"
+                        BackgroundColor="White" TextColor="Red"
+                        CornerRadius="25"
+                        Margin="0,0,0,20" />
+
+            </Grid>
+        </ContentPage>
+    </FlyoutPage.Flyout>
+
+    <FlyoutPage.Detail>
+        <NavigationPage>
+            <x:Arguments>
+                <local:AgregarPage />
+            </x:Arguments>
+        </NavigationPage>
+    </FlyoutPage.Detail>
+
+</FlyoutPage>
